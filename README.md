@@ -11,6 +11,7 @@ visualization with BioPython and Matplotlib.
 | [GC Content Analyzer](./gc-content-analyzer) | Validates a DNA sequence and calculates/classifies its GC content | ✅ Complete |
 | [DNA Sequence Analyzer](./dna-sequence-analyzer) | Nucleotide composition, GC/AT content, complementary strand, reverse complement | ✅ Complete |
 | [BioSequence Visualizer](./biosequence-visualizer) | Object-Oriented DNA analyzer with Matplotlib nucleotide distribution & GC/AT ratio charts | ✅ Complete |
+| [NCBI Gene Analyzer](./ncbi-gene-analyzer) | Interactive NCBI Entrez ortholog fetcher, pairwise sequence identity matrix, and comparative visualizations | ✅ Complete |
 | Gene Expression Visualizer | Visualizing gene expression data from NCBI datasets using Pandas and Matplotlib | 🚧 In Progress |
 | COVID Genome Analyzer | Parsing and analyzing SARS-CoV-2 genome data with BioPython | 🚧 Planned |
 

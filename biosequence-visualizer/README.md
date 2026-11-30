@@ -1,57 +1,66 @@
 # BioSequence Visualizer 🧬📊
 
-An Object-Oriented Python application built with **Biopython** and **Matplotlib** to analyze DNA sequences and visualize nucleotide distributions and GC/AT ratios.
+An Object-Oriented Python application built with **Biopython** and **Matplotlib** to fetch gene sequences directly from **NCBI Entrez** (by gene name + organism or by Accession/NCBI ID) or analyze manual DNA inputs, then visualize nucleotide distributions and GC/AT ratios.
 
 ## Features
 
+- 🌐 **Automatic NCBI Fetching (`BioSequence.from_ncbi`)**:
+  - Search by **gene symbol + organism** (e.g., `HBB` in `Homo sapiens`) via `Entrez.esearch` & `Entrez.efetch`.
+  - Fetch directly by **NCBI Accession / Record ID** (e.g., `NM_000518.5`).
 - 🏗️ **Object-Oriented Design (`BioSequence` class)**: Encapsulates sequence attributes, analysis metrics, and plotting tools.
-- 🧬 **Biopython Integration**: Uses `Bio.Seq.Seq` and `gc_fraction` for sequence analysis, base counting, and reverse complementation.
+- 🧬 **Biopython Integration**: Uses `Bio.Entrez`, `Bio.SeqIO`, `Bio.Seq.Seq`, and `gc_fraction` for sequence retrieval, base counting, and reverse complementation.
 - 📊 **Matplotlib Visualizations**:
-  - **Bar Chart**: Visualizes individual nucleotide counts (A, T, G, C).
+  - **Bar Chart**: Visualizes individual nucleotide counts (`A`, `T`, `G`, `C`).
   - **Pie Chart**: Displays exact percentage breakdown of GC vs AT content.
-- ⚠️ **Sequence Validation**: Validates DNA input and catches empty strings or non-DNA bases.
+- ⚠️ **Sequence Validation**: Supports standard IUPAC DNA bases and catches empty or invalid inputs.
 
 ## Example Usage
+
+### Fetch from NCBI by Gene + Organism or Accession ID
 
 ```python
 from biosequence import BioSequence
 
-# Create a BioSequence object
+# Option 1: Fetch automatically by gene name and organism
+hbb = BioSequence.from_ncbi(gene_name="HBB", organism="Homo sapiens")
+hbb.summary()
+hbb.plot_distribution()
+hbb.plot_gc_at_ratio()
+
+# Option 2: Fetch directly by NCBI Accession / ID
+tp53 = BioSequence.from_ncbi(record_id="NM_000546.6")
+tp53.summary()
+
+# Option 3: Analyze a manual DNA sequence
 sample = BioSequence("AGCTAATTGGCA", name="Test Gene 1")
-
-# Display summary text report
 sample.summary()
-
-# Plot nucleotide frequency distribution bar chart
-sample.plot_distribution()
-
-# Plot GC vs AT composition pie chart
-sample.plot_gc_at_ratio()
 ```
 
-## Output Example
+## Output Example (`HBB` in `Homo sapiens`)
 
 ```text
-====Sequence Summary====
-Sequence name      : Test Gene 1
-Sequence Length    : 12 bp
-GC Content         : 41.67%
-AT Content         : 58.33%
-Base Counts        : {'A': 4, 'T': 3, 'G': 3, 'C': 2}
-Reverse Complement : TGCCAATTAGCT
-==================================
+==== Sequence Summary ====
+Sequence name      : HBB (Homo sapiens) [NM_000518.5]
+Accession ID       : NM_000518.5
+Sequence Length    : 628 bp
+GC Content         : 51.27%
+AT Content         : 48.73%
+Base Counts        : {'A': 152, 'T': 154, 'G': 161, 'C': 161}
+Ambiguous Bases(N) : 0
+Reverse Complement : GCAATGAAAATAAATGTTTTTTATTAGGCAGAATCCAGATGCTCAAGGCCCTTCATAATA... (628 bp)
+==========================
 ```
 
 ## Technologies Used
 
 - **Python 3**
-- **Biopython** (`Bio.Seq`, `Bio.SeqUtils`)
+- **Biopython** (`Bio.Entrez`, `Bio.SeqIO`, `Bio.Seq`, `Bio.SeqUtils`)
 - **Matplotlib** (`pyplot`)
 
 ## Run it yourself
 
 ```bash
-git clone https://github.com/harshwardhan-bio/bioinformatics-projects
+git clone https://github.com/harshwardhan-bio/bioinformatics-projects.git
 cd bioinformatics-projects/biosequence-visualizer
 python biosequence.py
 ```
